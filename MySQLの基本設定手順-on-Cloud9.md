@@ -26,7 +26,7 @@ YourName:~/workspace $
 ```
 
 ## 文字コードの確認
-MySQLを起動させたら、以下のMySQLコマンドでシステムの文字コードを確認します。日本語を含む文字コードを扱う場合には、通常UTF-8を指定します。
+MySQLを起動させたら、以下のMySQLコマンドでシステムの文字コードを確認します。日本語を含む文字コードを扱う場合には、通常UTF8を指定します。
 ```
 mysql> show variables like "char%";
 +--------------------------+----------------------------+
@@ -44,7 +44,7 @@ mysql> show variables like "char%";
 8 rows in set (0.00 sec)
 mysql> 
 ```
-上記の設定になっている場合には、UTF-8で文字コードが処理される状態となります。
+上記の設定になっている場合には、UTF8で文字コードが処理される状態となります。
 通常、Cloud9上のMySQLを起動した直後は
 ```
 mysql> show variables like "char%";
@@ -62,10 +62,41 @@ mysql> show variables like "char%";
 +--------------------------+----------------------------+
 8 rows in set (0.00 sec)
 ```
-と、latain1に設定されている状態となるので、my.cnf.clientとmy.cnf.serverをコピーしてシステムの文字コードがUTF-8になるように設定を変更してください。
+と、latain1に設定されている状態となるので、my.cnf.clientとmy.cnf.serverをコピーしてシステムの文字コードがUTF8になるように設定を変更してください。
+
+## 文字コードの修正
+Cloud9上のMySQLの設定ファイル(my.conf)は、/etc/mysql/my.confにあるので、このmy.confファイルをsudoを使って編集します。
+```
+$ sudo vi /etc/mysql/my.cnf
+```
+MySQLの文字コードをUTF8に設定するには、[client]と[mysqld]の2箇所にそれぞれ文字コードがUTF8で扱うように設定を追加します。
+```
+[client]
+port            = 3306
+socket          = /var/run/mysqld/mysqld.sock
+default-character-set   = utf8
+ 
+ :
+ :
+[mysqld]
+#
+ :
+ :
+# ssl-key=/etc/mysql/server-key.pem
+character-set-server    = utf8
+```
+my.confファイルの編集後、mysqldを再起動する必要があるので、mysql-ctl restartコマンドでmysqldをリスタートさせます。
+```
+$ mysql-ctl restart
+```
+リスタート完了後は、show variablesコマンドで、データベースシステムの文字コードが変更されていることを確認します
+```
+$ mysql-ctl cli
+mysql> show variables like "char%";
+```
 
 ## Databaseのリストア
-文字コードの設定が完了したら、課題で使うデータベース(Shop）とテーブル（sho???）を作成します。トレーニング開始時には、データベースの作成、テーブルの作成を行ましたが、dump.sqlファイルにリストア処理を含めているので、以下のmysqlコマンドを実行することでリストアが完了します。
+文字コードの設定が完了したら、課題で使うデータベース(Shop）とテーブル（shop_product, shop_staff）を作成します。トレーニング開始時には、データベースの作成、テーブルの作成を行ましたが、dump.sqlファイルに必要なデータベースとテーブルの作成を含めているので、以下のmysqlコマンドを実行することでリストアが完了します。
 ```
 $ mysql -f -u root -p < dump.sql
 ```
