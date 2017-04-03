@@ -1,5 +1,6 @@
 
-## 文字コードの確認
 
-`> show variables like "char%";`
-``
+## 文字コードの確認
+```
+> show variables like "char%";
+```
