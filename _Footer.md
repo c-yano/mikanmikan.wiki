@@ -1,4 +1,4 @@
-##dump.sw 
+##dump.sw  
 `$ vim dump.sql`
 
 ##データベースの読み込み（パスワードはなしです）
