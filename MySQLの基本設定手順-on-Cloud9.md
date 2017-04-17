@@ -122,7 +122,7 @@ $
 新規の場合には、上記のように4つエラーが表示されますが、-fオプションでエラーは無視して次のSQL文を実行するのでdump.sqlが全て実行されているはずです。
 
 Shopデータベースが作成されているか、確認をして完了となります。
----
+```
 $ mysql-ctl cli
 mysql> show databases;
 +--------------------+
@@ -138,4 +138,4 @@ mysql> show databases;
 6 rows in set (0.00 sec)
 
 mysql> 
----
+```
