@@ -1,12 +1,15 @@
+# ワークスペースを作成する際にgitリポジトリを指定する
 Cloud9でワークスペースを作成する際に、gitのリポジトリが指定可能なので、リポジトリを指定することで、gitの初期設定とcloneまでをCloud9側に任せられるので非常に簡単です。手順は以下の通りとなります。
-1. Cloud9のダッシュボードから「Create a new workspace」を選択します。
-2. Clone from Git or Mercurial URLの欄に https://github.com/c-yano/mikanmikan.git を入力します。
-3. Workspace nameとDescriptionは適当に入力します。
-4. templateは、「PHP, Apache &...」を選択します。
-5. 「Create workspace」をクリックして、新しいworkspaceが出来上がるのを待ちます。
+- Cloud9のダッシュボードから「Create a new workspace」を選択します。
+- Clone from Git or Mercurial URLの欄に https://github.com/c-yano/mikanmikan.git を入力します。
+- Workspace nameとDescriptionは適当に入力します。
+- templateは、「PHP, Apache &...」を選択します。
+- 「Create workspace」をクリックして、新しいworkspaceが出来上がるのを待ちます。
 
+
+# gitリポジトリを後から追加する方法
 新規ワークスペースを作成する時に、gitリポジトリの指定を忘れた場合は、以下の手順でgit環境を作成可能でした（結構、力技）
-1. workspaceの親ディレクトリに移動して、git cloneを実行
+workspaceの親ディレクトリに移動して、git cloneを実行
 ```
 YourName:~/workspace $ cd ..
 YourName:~ $ ls
@@ -23,7 +26,7 @@ Dockerfile  common/   gazou/      my.cnf.client  product/  sqldata.sql  staff_lo
 README.md   dump.sql  httpd.conf  my.cnf.server  shop/     staff/       supervisord.conf
 ```
 
-2. mikanフォルダーにcloneしたファイルをworkspaceへ移動して、git initを（おまじない的に）実行
+mikanフォルダーにcloneしたファイルをworkspaceへ移動して、git initを（おまじない的に）実行
 ```
 YourName:~ $ cd mikan/
 YourName:~/mikan (master) $ mv * ../workspace/
@@ -34,4 +37,5 @@ Reinitialized existing Git repository in /home/ubuntu/workspace/.git/
 YourName:~/workspace (master) $ git pull
 Already up-to-date.
 ```
-以上で、gitの設定が完了（しているはず）
+以上で、gitの設定が完了（しているはず）  
+気になる人は、git status等でgitの設定状態を要確認！！
