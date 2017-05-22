@@ -6,21 +6,25 @@ tig最新版をCloud9上でインストールしたログは以下の通り
 tigのインストールガイドを見ると、ソースをダウンロードして、make & make installというオールドスタイルでインストールするらしいので、難しいことを考えずに、最新のtgzファイル（ソースファイル）をダウンロードします。  
 Tigの最新版をwgetを使ってダウンロード
 ```
-isamukoseda:~/workspace (master) $ wget http://jonas.nitro.dk/tig/releases/tig-2.2.tar.gz
---2017-05-22 04:26:40--  http://jonas.nitro.dk/tig/releases/tig-2.2.tar.gz
-Resolving jonas.nitro.dk (jonas.nitro.dk)... 178.63.52.6, 2a01:4f8:120:7384::103
-Connecting to jonas.nitro.dk (jonas.nitro.dk)|178.63.52.6|:80... connected.
+isamukoseda:~/workspace (master) $ wget https://github.com/jonas/tig/releases/download/tig-2.2.2/tig-2.2.2.tar.gz
+--2017-05-22 07:04:22--  https://github.com/jonas/tig/releases/download/tig-2.2.2/tig-2.2.2.tar.gz
+Resolving github.com (github.com)... 192.30.253.112, 192.30.253.113
+Connecting to github.com (github.com)|192.30.253.112|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://github-cloud.s3.amazonaws.com/releases/140656/8fd4dc74-3248-11e7-9f10-ba0761fc8e0e.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20170522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20170522T070422Z&X-Amz-Expires=300&X-Amz-Signature=e9fea5e3defb0f2f4d7001a3da0ee355f624ddd65c42491d9d2b4657a9a47b73&X-Amz-SignedHeaders=host&actor_id=0&response-content-disposition=attachment%3B%20filename%3Dtig-2.2.2.tar.gz&response-content-type=application%2Foctet-stream [following]
+--2017-05-22 07:04:23--  https://github-cloud.s3.amazonaws.com/releases/140656/8fd4dc74-3248-11e7-9f10-ba0761fc8e0e.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20170522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20170522T070422Z&X-Amz-Expires=300&X-Amz-Signature=e9fea5e3defb0f2f4d7001a3da0ee355f624ddd65c42491d9d2b4657a9a47b73&X-Amz-SignedHeaders=host&actor_id=0&response-content-disposition=attachment%3B%20filename%3Dtig-2.2.2.tar.gz&response-content-type=application%2Foctet-stream
+Resolving github-cloud.s3.amazonaws.com (github-cloud.s3.amazonaws.com)... 52.216.227.88
+Connecting to github-cloud.s3.amazonaws.com (github-cloud.s3.amazonaws.com)|52.216.227.88|:443... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 1030062 (1006K) [application/x-gzip]
-Saving to: ‘tig-2.2.tar.gz’
+Length: 1046910 (1022K) [application/octet-stream]
+Saving to: ‘tig-2.2.2.tar.gz’
 
-100[==========================================================================================================================================>] 1,030,062    203KB/s   in 4.9s   
+100%[====================================================================================================================================================================================>] 1,046,910    133KB/s   in 13s    
 
-2017-05-22 04:26:46 (203 KB/s) - ‘tig-2.2.tar.gz’ saved [1030062/1030062]
+2017-05-22 07:04:36 (81.1 KB/s) - ‘tig-2.2.2.tar.gz’ saved [1046910/1046910]
 
 isamukoseda:~/workspace (master) $ 
 ```
-
 rootにならないと/usr/local配下にディレクトリやファイルを作れない（と思うの）で、suコマンドでrootに昇格
 ```
 isamukoseda:~/workspace (master) $ sudo su
@@ -41,48 +45,57 @@ root@isamukoseda-mikan-4734533:/usr/local# cd src
 ```
 ## ソースファイルの展開
 tarコマンドを使って、ダウンロードしたファイルを展開する  
-（gtarの方が簡単だったかなぁ〜）
 ```
 root@isamukoseda-mikan-4734533:/usr/local/src# ls /home/ubuntu/workspace/
 Dockerfile  README.md  common  dump.sql  gazou  httpd.conf  my.cnf.client  my.cnf.server  product  shop  sqldata.sql  staff  staff_login  supervisord.conf  tig-2.2.tar.gz
-root@isamukoseda-mikan-4734533:/usr/local/src# tar -xzvf /home/ubuntu/workspace/tig-2.2.tar.gz 
-tig-2.2/
-tig-2.2/.gitignore
-tig-2.2/.mailmap
-tig-2.2/.travis.yml
+
+root@isamukoseda-mikan-4734533:/usr/local/src# tar --version
+tar (GNU tar) 1.27.1
+Copyright (C) 2013 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Written by John Gilmore and Jay Fenlason.
+root@isamukoseda-mikan-4734533:/usr/local/src# 
+root@isamukoseda-mikan-4734533:/usr/local/src# tar -xvf /home/ubuntu/workspace/tig-2.2.2.tar.gz 
+tig-2.2.2/
+tig-2.2.2/.gitignore
+tig-2.2.2/.mailmap
  :
  :
  :
-tig-2.2/config.h.in
-tig-2.2/configure
-tig-2.2/tig.spec
-root@isamukoseda-mikan-4734533:
+tig-2.2.2/config.h.in
+tig-2.2.2/configure
+tig-2.2.2/tig.spec
+root@isamukoseda-mikan-4734533:/usr/local/src# 
 ```
 ## ソースコードのコンパイル
 展開されたディレクトリに移動して、tigをコンパイルする  
 コンパイル方法は、tigのインストールガイドを参考にmakeだけでも動きそうな感じだが、Cloud9の環境は少し特殊な気もするので、./configure & makeで実施
 ```
 root@isamukoseda-mikan-4734533:/usr/local/src# ls
-tig-2.2
-root@isamukoseda-mikan-4734533:/usr/local/src# cd tig-2.2/
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# ls
-COPYING       Makefile   README.adoc   aclocal.m4  config.h.in     configure.ac  include      test        tig.spec     tigrc.5
-INSTALL.adoc  NEWS.adoc  README.html   autogen.sh  config.make.in  contrib       manual.html  tig.1       tigmanual.7  tigrc.5.html
-INSTALL.html  NEWS.html  acinclude.m4  compat      configure       doc           src          tig.1.html  tigrc        tools
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# ./configure 
+tig-2.2.2
+root@isamukoseda-mikan-4734533:/usr/local/src# cd tig-2.2.2/
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# ls
+COPYING       INSTALL.html  NEWS.adoc  README.adoc  acinclude.m4  autogen.sh  book.md  config.h.in     configure     contrib  include      src   tig.1       tig.spec     tigrc    tigrc.5.html
+INSTALL.adoc  Makefile      NEWS.html  README.html  aclocal.m4    book.json   compat   config.make.in  configure.ac  doc      manual.html  test  tig.1.html  tigmanual.7  tigrc.5  tools
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# ./configure 
 checking for gcc... gcc
 checking whether the C compiler works... yes
 checking for C compiler default output file name... a.out
  :
  :
  :
+checking for docbook2pdf... no
 configure: creating ./config.status
 config.status: creating config.make
 config.status: creating config.h
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# 
 ```
 ./configureで特にエラーは出なかったので、makeを実行
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# make
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# make
         CC  src/tig.o
         CC  src/types.o
         CC  src/string.o
@@ -92,7 +105,7 @@ root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# make
       LINK  test/tools/test-graph
         CC  tools/doc-gen.o
       LINK  tools/doc-gen
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# 
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# 
 ```
 makeでもエラーは出なかったので、コンパイルは無事完了
 
@@ -100,41 +113,41 @@ makeでもエラーは出なかったので、コンパイルは無事完了
 make installで、/usr/local/binにtigコマンドをインストール  
 ./configure実行時にオプション指定をしなかったので、/usr/local/binディレクトリにtigコマンドはインストールされます。インストール先ディレクトリを指定したい場合には、--bindir=DIRで指定可能。設定オプションは、./configure --helpにて確認可能
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# make install
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# make install
    INSTALL  src/tig -> /usr/local/bin
    INSTALL  tigrc -> /usr/local/etc
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# 
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# 
 ```
 以上でコンパイルとインストールが完了  
 念のため、tigの情報を確認する
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# which tig
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# which tig
 /usr/bin/tig
 ```
 あれ？/usr/local/binにインストールされた筈なんだけど...  
 バージョンを確認すると
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# tig --version
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# tig --version
 tig version 1.2.1
 ```
 と、古いバージョンとなっているので、Cloud9上に既に（古い）tigがインストールされていたことが発覚  
 一応、ファイルを比べてみると
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# ls -l /usr/bin/tig 
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# ls -l /usr/bin/tig
 -rwxr-xr-x 1 root root 170192 Nov 23  2013 /usr/bin/tig
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# ls -l /usr/local/bin/tig 
--rwxr-xr-x 1 root root 1218871 May 22 04:30 /usr/local/bin/tig
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# ls -l /usr/local/bin/tig 
+-rwxr-xr-x 1 root root 1238152 May 22 07:14 /usr/local/bin/tig
 ```
 と、やっぱり古いtigがインストール済みっぽい  
 インストールした方のバージョンを念のため確認すると
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# /usr/local/bin/tig --version
-tig version 2.2
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# /usr/local/bin/tig --version
+tig version 2.2.2
 ```
 と表示されたので、PATHに/usr/local/binを追加してあげれば新しい方のtigが使えるようになる筈  
 ということで、rootから抜けて一般ユーザへ戻ります
 ```
-root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2# exit
+root@isamukoseda-mikan-4734533:/usr/local/src/tig-2.2.2# exit
 exit
 isamukoseda:~/workspace (master) $ 
 ```
