@@ -1,6 +1,8 @@
 ## はじめに
 tig最新版をCloud9上でインストールしたログは以下の通り  
-最後に古い(ver. 1.2)tigは、Cloud9上で使えるようになっていたことが判明したので、古い版でも構わなければ以下は不要で普通にtig使って下さい。コンパイル自体は以下の手順で簡単に完了するので、最新版をインストールした方が（たぶん）使い勝手が良いんじゃないかと思います
+最後に古い(ver. 1.2)tigは、Cloud9上で使えるようになっていたことが判明したので、古い版でも構わなければ以下は不要で普通にtig使って下さい。  
+コンパイル自体は以下の手順で簡単に完了するので、最新版をインストールした方が（たぶん）使い勝手が良いんじゃないかと思います。  
+git使ってコードをcloneする方が最新リリース版を確実に入手可能だと思うので、git cloneで「ソースファイルのダウンロード」と「ソースファイルの展開」を1コマンドで終わらせたい場合には、「gitを使ったコードの取得」まで進んじゃって下さい。
 
 ## ソースファイルのダウンロード
 tigのインストールガイドを見ると、ソースをダウンロードして、make & make installというオールドスタイルでインストールするらしいので、難しいことを考えずに、最新のtgzファイル（ソースファイル）をダウンロードします。  
@@ -70,6 +72,27 @@ tig-2.2.2/configure
 tig-2.2.2/tig.spec
 root@isamukoseda-mikan-4734533:/usr/local/src# 
 ```
+## gitを使ったコードの取得
+tigのgitリポジトリが公開されているので、ここからcloneするのが最新のリリース版を確実に入手する方法な気がするので、git cloneからコンパイルの前準備までを補足的に追加
+```
+isamukoseda:~/workspace (master) $ sudo su
+root@isamukoseda-mikan-4734533:/home/ubuntu/workspace# cd /usr/local/src/
+root@isamukoseda-mikan-4734533:/usr/local/src# git clone git://github.com/jonas/tig.git
+Cloning into 'tig'...
+remote: Counting objects: 11801, done.
+remote: Total 11801 (delta 0), reused 0 (delta 0), pack-reused 11800
+Receiving objects: 100% (11801/11801), 4.97 MiB | 2.33 MiB/s, done.
+Resolving deltas: 100% (8131/8131), done.
+root@isamukoseda-mikan-4734533:/usr/local/src# cd tig
+root@isamukoseda-mikan-4734533:/usr/local/src/tig# ./autogen.sh 
+root@isamukoseda-mikan-4734533:/usr/local/src/tig# ls
+COPYING       Makefile   README.adoc   aclocal.m4  autom4te.cache  book.md  config.h.in     configure     contrib  include  test   tools
+INSTALL.adoc  NEWS.adoc  acinclude.m4  autogen.sh  book.json       compat   config.make.in  configure.ac  doc      src      tigrc
+```
+rootになって、/usr/local/srcディレクトに移動してgit cloneでtigのコードをクローンしています。  
+次に、tigディレクトに移動して、./autogen.shでmakeする為に必要なファイルを生成します。
+この後は、次の「ソースコードのコンパイル」の手順に従って進めます。
+
 ## ソースコードのコンパイル
 展開されたディレクトリに移動して、tigをコンパイルする  
 コンパイル方法は、tigのインストールガイドを参考にmakeだけでも動きそうな感じだが、Cloud9の環境は少し特殊な気もするので、./configure & makeで実施
