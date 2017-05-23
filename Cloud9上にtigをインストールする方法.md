@@ -1,12 +1,17 @@
 ## はじめに
 tig最新版をCloud9上でインストールしたログは以下の通り  
-最後に古い(ver. 1.2)tigは、Cloud9上で使えるようになっていたことが判明したので、古い版でも構わなければ以下は不要で普通にtig使って下さい。  
-コンパイル自体は以下の手順で簡単に完了するので、最新版をインストールした方が（たぶん）使い勝手が良いんじゃないかと思います。  
-git使ってコードをcloneする方が最新リリース版を確実に入手可能だと思うので、git cloneで[ソースファイルのダウンロード](https://github.com/c-yano/mikanmikan/wiki/Cloud9%E4%B8%8A%E3%81%ABtig%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/_edit#%E3%82%BD%E3%83%BC%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89)とソースファイルの展開を1コマンドで終わらせたい場合には、[gitを使ったコードの取得](https://github.com/c-yano/mikanmikan/wiki/Cloud9%E4%B8%8A%E3%81%ABtig%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95#git%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%8F%96%E5%BE%97)まで進んじゃって下さい。
+Cloud9上では、古いバージョン(ver. 1.2)のtigがインストール済みなので、古い版でも問題なければインストール作業は不要で、普通にtigコマンドが使えるようになっています。    
+tigコマンドのインストールは、ソースコードをダンロード＆展開してからconfigure & make; make installで素直に完了するので、非常に簡単にインストール可能になっています。  
+ソースコードのダウンロード＆展開方法には  
+1. wgetを使ってダウンロード＆tarで展開  
+2. gitでクローン  
+
+のどちらでも可能。gitでクローンする方が最新リリース版を意識することなく最新リリース版のソースファイルを入手出来るのと展開する手間が省けるので、 **gitでクローン** を選択する場合には、 [ **ソースファイルのダウンロード** ](https://github.com/c-yano/mikanmikan/wiki/Cloud9%E4%B8%8A%E3%81%ABtig%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/_edit#%E3%82%BD%E3%83%BC%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89)
+と[ **ソースファイルの展開** ](https://github.com/c-yano/mikanmikan/wiki/Cloud9%E4%B8%8A%E3%81%ABtig%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/_edit#%E3%82%BD%E3%83%BC%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E5%B1%95%E9%96%8B)の手順をスキップして、[ **gitを使ったコードの取得** ](https://github.com/c-yano/mikanmikan/wiki/Cloud9%E4%B8%8A%E3%81%ABtig%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95#git%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%8F%96%E5%BE%97)から進めて下さい。
 
 ## ソースファイルのダウンロード
 tigのインストールガイドを見ると、ソースをダウンロードして、make & make installというオールドスタイルでインストールするらしいので、難しいことを考えずに、最新のtgzファイル（ソースファイル）をダウンロードします。  
-Tigの最新版をwgetを使ってダウンロード
+tigの最新版をwgetを使ってダウンロード
 ```
 isamukoseda:~/workspace (master) $ wget https://github.com/jonas/tig/releases/download/tig-2.2.2/tig-2.2.2.tar.gz
 --2017-05-22 07:04:22--  https://github.com/jonas/tig/releases/download/tig-2.2.2/tig-2.2.2.tar.gz
@@ -72,6 +77,33 @@ tig-2.2.2/configure
 tig-2.2.2/tig.spec
 root@isamukoseda-mikan-4734533:/usr/local/src# 
 ```
+### wgetとtarを合わせて使う
+wgetしたファイルをローカルに保存しないでファイルを展開する方法はコマンドを繋ぐことで実現可能（単機能のコマンドを連結させて欲しい機能を実現するというUNIX的な考え方）  
+コマンドは以下の通り。tarで出力先を/usr/local/srcを指定しているので、このディレクトリに書き込み権限を持つアカウントが必要なので、rootで実行している
+```
+root@isamukoseda-mikan-4734533:/home/ubuntu/workspace# wget -O - https://github.com/jonas/tig/releases/download/tig-2.2.2/tig-2.2.2.tar.gz | tar zxvf - -C /usr/local/src
+--2017-05-23 01:45:05--  https://github.com/jonas/tig/releases/download/tig-2.2.2/tig-2.2.2.tar.gz
+Resolving github.com (github.com)... 192.30.253.113, 192.30.253.112
+Connecting to github.com (github.com)|192.30.253.113|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://github-cloud.s3.amazonaws.com/releases/140656/8fd4dc74-3248-11e7-9f10-ba0761fc8e0e.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20170523%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20170523T014506Z&X-Amz-Expires=300&X-Amz-Signature=e202718fc38e9b03f47f60fef2519d92a166f4292f0ea310bf26503d4df1f265&X-Amz-SignedHeaders=host&actor_id=0&response-content-disposition=attachment%3B%20filename%3Dtig-2.2.2.tar.gz&response-content-type=application%2Foctet-stream [following]
+--2017-05-23 01:45:06--  https://github-cloud.s3.amazonaws.com/releases/140656/8fd4dc74-3248-11e7-9f10-ba0761fc8e0e.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAISTNZFOVBIJMK3TQ%2F20170523%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20170523T014506Z&X-Amz-Expires=300&X-Amz-Signature=e202718fc38e9b03f47f60fef2519d92a166f4292f0ea310bf26503d4df1f265&X-Amz-SignedHeaders=host&actor_id=0&response-content-disposition=attachment%3B%20filename%3Dtig-2.2.2.tar.gz&response-content-type=application%2Foctet-stream
+Resolving github-cloud.s3.amazonaws.com (github-cloud.s3.amazonaws.com)... 54.231.98.96
+Connecting to github-cloud.s3.amazonaws.com (github-cloud.s3.amazonaws.com)|54.231.98.96|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1046910 (1022K) [application/octet-stream]
+Saving to: ‘STDOUT’
+
+ 2% [===>                                                                                                                                                                                 ] 25,165      24.5KB/s             t
+ :
+ :
+ :
+root@isamukoseda-mikan-4734533:/home/ubuntu/workspace# ls -l /usr/local/src/
+total 8
+drwxr-xr-x 12 root root 4096 May 22 09:49 tig
+drwxrwxr-x  9 root root 4096 May  6 14:37 tig-2.2.2
+```
+
 ## gitを使ったコードの取得
 tigのgitリポジトリが公開されているので、ここからcloneするのが最新のリリース版を確実に入手する方法な気がするので、git cloneからコンパイルの前準備までを補足的に追加
 ```
@@ -91,7 +123,7 @@ INSTALL.adoc  NEWS.adoc  acinclude.m4  autogen.sh  book.json       compat   conf
 ```
 rootになって、/usr/local/srcディレクトに移動してgit cloneでtigのコードをクローンしています。  
 次に、tigディレクトに移動して、./autogen.shでmakeする為に必要なファイルを生成します。
-この後は、次の「ソースコードのコンパイル」の手順に従って進めます。
+この後は、次の「ソースコードのコンパイル」の手順に従って進めます。(次からは、 ***tigディレクトリ*** を ***tig-2.2.2*** に読み替えてね）
 
 ## ソースコードのコンパイル
 展開されたディレクトリに移動して、tigをコンパイルする  
